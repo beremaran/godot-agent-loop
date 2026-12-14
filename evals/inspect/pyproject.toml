@@ -22,3 +22,8 @@ packages = ["src/godot_agent_loop_eval"]
 
 [tool.uv]
 package = true
+# inspect-ai 0.3.249 declares agent-client-protocol>=0.10.1 with no upper
+# bound, so a lock refresh resolves to 1.x, which drops acp.helpers and
+# breaks inspect_ai.agent._acp.event_mapping. Hold it below 1.0 until the
+# harness moves to an inspect-ai release that targets the 1.x API.
+constraint-dependencies = ["agent-client-protocol<1"]
