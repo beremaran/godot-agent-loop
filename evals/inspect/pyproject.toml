@@ -4,9 +4,9 @@ version = "0.1.0"
 description = "Inspect AI evaluation harness for the Godot Agent Loop MCP server"
 requires-python = ">=3.12"
 dependencies = [
-  "inspect-ai==0.3.249",
+  "inspect-ai==0.3.297",
   "jsonschema==4.25.1",
-  "mcp==1.28.1",
+  "mcp==1.30.0",
   "openai==2.45.0",
 ]
 
@@ -22,8 +22,19 @@ packages = ["src/godot_agent_loop_eval"]
 
 [tool.uv]
 package = true
-# inspect-ai 0.3.249 declares agent-client-protocol>=0.10.1 with no upper
-# bound, so a lock refresh resolves to 1.x, which drops acp.helpers and
-# breaks inspect_ai.agent._acp.event_mapping. Hold it below 1.0 until the
-# harness moves to an inspect-ai release that targets the 1.x API.
-constraint-dependencies = ["agent-client-protocol<1"]
+# inspect-ai declares agent-client-protocol with no upper bound, so a lock
+# refresh resolves to 1.x, which drops acp.helpers and breaks
+# inspect_ai.agent._acp.event_mapping. Hold it below 1.0 until the harness
+# moves to an inspect-ai release that targets the 1.x API.
+#
+# s3fs pins fsspec to an exact release and releases in lockstep with it.
+# inspect-ai caps fsspec at <=2026.6.0 while s3fs 2026.9.0 demands
+# fsspec>=2026.9.0, so the two cannot coresolve and a plain
+# `uv lock --upgrade-package s3fs` silently keeps the stale pin. s3fs 2026.6.0
+# is the newest release whose fsspec (2026.6.0) carries the fix for
+# PYSEC-2026-4217, the ReferenceFileSystem SSTI-to-RCE advisory. Drop this
+# constraint once inspect-ai raises its fsspec ceiling above 2026.9.0.
+constraint-dependencies = [
+  "agent-client-protocol<1",
+  "s3fs==2026.6.0",
+]
