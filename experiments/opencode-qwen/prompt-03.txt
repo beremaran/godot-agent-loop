@@ -1,7 +1,7 @@
 Use $build-godot-game and the Godot Agent Loop MCP to build and prove a small Snake game.
 
-Work only in this new project:
-  /Users/beremaran/projects/godot-agent-loop/experiments/opencode-qwen/game-03
+Work only in this new project. The path is relative to the repository root:
+  experiments/opencode-qwen/game-03
 
 This is an unattended experiment. Use Godot Agent Loop MCP tools for all project authoring and testing. Do not use shell commands or OpenCode file-edit tools to create or change the game.
 
