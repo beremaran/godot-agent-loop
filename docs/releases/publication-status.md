@@ -19,6 +19,7 @@ bottom.
 | GitHub repository `beremaran/godot-agent-loop` | **public** |
 | npm `@beremaran/godot-agent-loop` | **live**; `latest` → 3.0.3, with 3.0.2 still resolvable |
 | Provenance attestation on 3.0.3 | present, SLSA v1, verifiable via `npm audit signatures` |
+| MCP Registry `io.github.beremaran/godot-agent-loop` | **published**; version 3.0.3, status `active`, `isLatest: true` |
 | Trusted publishing | configured and validated for `publish-npm.yml`, environment `npm` |
 | Release tag signing | SSH Ed25519; all 14 annotated tags verify against `beremaran@beremaran.com` (`v0.1.0` is lightweight and predates signing) |
 | Dependabot alerts | 0 open |
@@ -28,7 +29,6 @@ bottom.
 
 | Surface | State |
 | --- | --- |
-| MCP Registry `io.github.beremaran/godot-agent-loop` | **no records** (search returns an empty list, direct lookup 404s); submission prepared, see below |
 | Godot AssetLib asset `23661` | the page resolves, but its moderation status could not be verified from the command line — the response is behind a bot challenge |
 
 All 15 tags now have GitHub Releases. The five that were missing — `v0.1.0` and
@@ -39,33 +39,50 @@ carry notes only: no tarball, AssetLib zip, launch video, manifest, or
 `npm run release:candidate <40-character-commit>`, which refuses to run unless
 the tree is clean and `HEAD` matches the commit you pass.
 
-## MCP Registry — prepared, not submitted
+## MCP Registry — published
 
-Everything that does not need a human is done and verified:
+`io.github.beremaran/godot-agent-loop` version **3.0.3** is recorded, status
+`active`, `isLatest: true`, published 2026-12-15T05:02:30Z, pointing at
+`@beremaran/godot-agent-loop@3.0.3` over stdio.
+
+Two things made that possible, and both are worth preserving because they are
+what the registry checks rather than what the repository contains:
 
 - `server.json` passes the registry's own validator (`mcp-publisher validate`,
   v1.8.31) against the live endpoint, and separately conforms to the
   2025-12-11 JSON schema. Its description is 67 characters, inside the 100 that
   the registry allows.
-- The ownership marker exists where the registry looks for it: `package.json`
-  carries `"mcpName": "io.github.beremaran/godot-agent-loop"`, propagated from
+- The ownership marker sits in `package.json` as
+  `"mcpName": "io.github.beremaran/godot-agent-loop"`, propagated from
   `product.json`'s `mcp.registryName` by `scripts/sync-product-metadata.js`. It
-  is present in the **published** 3.0.3 tarball, which is what the registry
-  actually checks — so no further npm release is needed before publishing.
+  has to be inside the **published tarball**, because that is what the registry
+  verifies — 3.0.3 already carried it, so no extra npm release was needed.
 
-Two steps remain, both interactive because the namespace `io.github.beremaran/*`
-is granted by GitHub authentication as that user:
+### Verifying the record
 
-```bash
-mcp-publisher login github   # device flow; prints a code and opens a browser
-mcp-publisher publish        # publishes the 3.0.3 metadata
-```
-
-Then confirm it took:
+Use an endpoint that exists. There is no `GET /v0.1/servers/{name}`; requesting
+one returns a bare "Endpoint not found", which looks exactly like "no such
+server" and is not evidence of anything. The real routes are:
 
 ```bash
 curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.beremaran/godot-agent-loop"
+curl "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.beremaran%2Fgodot-agent-loop/versions"
 ```
+
+Responses nest the descriptor under `servers[].server`, with lifecycle fields in
+`servers[]._meta["io.modelcontextprotocol.registry/official"]` — reading
+`servers[].name` directly yields nothing and can be mistaken for an empty result.
+Note also that `?name=` is not a filter; it returns an unrelated page of servers.
+
+### Keeping it current
+
+The record is per version, so it does not follow npm automatically. After the
+next release bumps `server.json` (via `npm run product:sync`) and publishes to
+npm, run `mcp-publisher publish` again or the registry will keep advertising
+3.0.3 while npm serves something newer. Publishing needs GitHub authentication
+as `beremaran`, since the `io.github.*` namespace is granted that way;
+`mcp-publisher login github` runs a device flow, and
+`mcp-publisher publish --skip-existing` accepts an identical active version.
 
 The registry is in preview; breaking changes and data resets are possible before
 general availability, so a record published today may need republishing later.
