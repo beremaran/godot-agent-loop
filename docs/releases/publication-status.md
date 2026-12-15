@@ -22,19 +22,53 @@ bottom.
 | Trusted publishing | configured and validated for `publish-npm.yml`, environment `npm` |
 | Release tag signing | SSH Ed25519; all 14 annotated tags verify against `beremaran@beremaran.com` (`v0.1.0` is lightweight and predates signing) |
 | Dependabot alerts | 0 open |
+| `main` protection | ruleset 29552529 blocks force pushes and branch deletion for everyone, including the owner (`current_user_can_bypass: never`); no review or status-check requirements, so direct pushes are unaffected |
 
 ## What is not public
 
 | Surface | State |
 | --- | --- |
-| MCP Registry `io.github.beremaran/godot-agent-loop` | **no records** (search returns an empty list, direct lookup 404s) |
-| GitHub Releases for the 3.x line | **none exist**; `v3.0.0`, `v3.0.1`, `v3.0.2`, and `v3.0.3` are tagged but have no Release object |
+| MCP Registry `io.github.beremaran/godot-agent-loop` | **no records** (search returns an empty list, direct lookup 404s); submission prepared, see below |
 | Godot AssetLib asset `23661` | the page resolves, but its moderation status could not be verified from the command line — the response is behind a bot challenge |
 
-Of 15 tags, 10 have GitHub Releases. The five missing are `v0.1.0` (upstream
-authored) and the four 3.x releases above. Creating those Release objects is
-optional and independent of npm publication; nothing in the install path reads
-them.
+All 15 tags now have GitHub Releases. The five that were missing — `v0.1.0` and
+`v3.0.0` through `v3.0.3` — were created on 2026-12-15, and the `Latest` marker
+moved from `v2.0.0` to `v3.0.3` so GitHub agrees with npm's `latest`. Those five
+carry notes only: no tarball, AssetLib zip, launch video, manifest, or
+`SHA256SUMS`. The older releases ship those assets, produced by
+`npm run release:candidate <40-character-commit>`, which refuses to run unless
+the tree is clean and `HEAD` matches the commit you pass.
+
+## MCP Registry — prepared, not submitted
+
+Everything that does not need a human is done and verified:
+
+- `server.json` passes the registry's own validator (`mcp-publisher validate`,
+  v1.8.31) against the live endpoint, and separately conforms to the
+  2025-12-11 JSON schema. Its description is 67 characters, inside the 100 that
+  the registry allows.
+- The ownership marker exists where the registry looks for it: `package.json`
+  carries `"mcpName": "io.github.beremaran/godot-agent-loop"`, propagated from
+  `product.json`'s `mcp.registryName` by `scripts/sync-product-metadata.js`. It
+  is present in the **published** 3.0.3 tarball, which is what the registry
+  actually checks — so no further npm release is needed before publishing.
+
+Two steps remain, both interactive because the namespace `io.github.beremaran/*`
+is granted by GitHub authentication as that user:
+
+```bash
+mcp-publisher login github   # device flow; prints a code and opens a browser
+mcp-publisher publish        # publishes the 3.0.3 metadata
+```
+
+Then confirm it took:
+
+```bash
+curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.beremaran/godot-agent-loop"
+```
+
+The registry is in preview; breaking changes and data resets are possible before
+general availability, so a record published today may need republishing later.
 
 ## The npm version constraint — permanent, plan around it
 
