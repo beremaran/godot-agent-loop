@@ -9,7 +9,7 @@ Godot's own `--dump-extension-api` output. A class we never considered still
 appears below, so this report can regress when Godot grows and we stand still.
 That is the point, and it is what the tool coverage report cannot tell us.
 
-## Engine denominator (Godot 4.7.1.stable.official.a13da4feb)
+## Engine denominator (Godot 4.7.2.stable.official.ed1daf0bf)
 
 | Surface | Count |
 | --- | ---: |
@@ -23,8 +23,8 @@ That is the point, and it is what the tool coverage report cannot tell us.
 
 | Bucket | Classes | Meaning |
 | --- | ---: | --- |
-| tooled | 81 | The class is named in our shipped GDScript or in a tool schema |
-| reachable | 859 | No named tool, but generically drivable via `game_spawn_node` / `game_eval` |
+| tooled | 82 | The class is named in our shipped GDScript or in a tool schema |
+| reachable | 858 | No named tool, but generically drivable via `game_spawn_node` / `game_eval` |
 | out-of-scope | 96 | Declared unsupported in the README support boundary |
 | gap | 0 | No tool, no generic reach, no scope decision |
 | **Total** | **1036** | |
