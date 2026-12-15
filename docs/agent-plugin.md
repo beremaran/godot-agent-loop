@@ -95,7 +95,7 @@ codex plugin list
 Install the signed public snapshot with:
 
 ```bash
-codex plugin marketplace add beremaran/godot-agent-loop --ref v3.0.2
+codex plugin marketplace add beremaran/godot-agent-loop --ref v3.0.3
 codex plugin add godot-agent-loop@godot-agent-loop
 ```
 

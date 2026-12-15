@@ -9,9 +9,9 @@ on:
       tag:
         description: Signed, fully tested release tag
         required: true
-        default: v3.0.2
+        default: v3.0.3
       confirmation:
-        description: Type publish-@beremaran/godot-agent-loop@3.0.2
+        description: Type publish-@beremaran/godot-agent-loop@3.0.3
         required: true
 
 permissions:

@@ -5,6 +5,23 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.3] - 2026-12-15
+
+### Changed
+
+- **Install instructions no longer pin stale versions.** The OpenCode setup
+  commands in `docs/agent-plugin.md` pinned `@beremaran/godot-agent-loop@1.1.1`
+  and now install unversioned, matching the README. The Codex marketplace
+  snippet keeps its pinned ref because it asks for the signed public snapshot.
+- **The engine-surface audit is regenerated.** It had failed every push since
+  2026-08-04. `src/runtime-port.ts` and `src/project-config-file.ts` postdate
+  the checked-in report, and one class moved from `reachable` to `tooled`
+  because the shipped `plugin.gd` names it. The buckets move 81/859 to 82/858
+  across 1036 classes; no class is added or removed.
+
+There are no tool, schema, or runtime protocol changes; the server, the Godot
+bridge add-on, and the agent adapters behave identically to `3.0.2`.
+
 ## [3.0.2] - 2026-12-15
 
 ### Security
@@ -317,6 +334,7 @@ identity. Full release notes: [`docs/releases/1.0.0.md`](docs/releases/1.0.0.md)
 - Runtime connections are authenticated with a per-session secret; transports
   bind to loopback and retained logs are bounded and redacted.
 
+[3.0.3]: https://github.com/beremaran/godot-agent-loop/compare/v3.0.2...v3.0.3
 [3.0.2]: https://github.com/beremaran/godot-agent-loop/compare/v3.0.1...v3.0.2
 [3.0.1]: https://github.com/beremaran/godot-agent-loop/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/beremaran/godot-agent-loop/compare/v2.0.0...v3.0.0

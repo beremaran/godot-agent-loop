@@ -114,7 +114,7 @@ export default function godotAgentLoopPi(pi: ExtensionAPI) {
     try {
       const launch = resolvePiServerLaunch();
       const next = new Client(
-        { name: 'godot-agent-loop-pi', version: '3.0.2' },
+        { name: 'godot-agent-loop-pi', version: '3.0.3' },
         {
           capabilities: {},
           listChanged: {
