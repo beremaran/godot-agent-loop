@@ -5,6 +5,39 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.2] - 2026-12-15
+
+### Security
+
+- **The lint toolchain audits clean.** `markdownlint-cli2` moves from `0.23.1`
+  to `0.24.2`, the first release carrying patched `markdown-it` and
+  `smol-toml`, and the `js-yaml` override is refreshed to `5.6.0`.
+- **`katex` is pinned to `0.18.2` through `overrides`.** `markdownlint` reaches
+  KaTeX through `micromark-extension-math@3.1.0`, which still declares
+  `katex ^0.16.0`, so no upstream upgrade reaches the patched release. The
+  exposure is development-only; the published `files` whitelist never ships
+  `markdownlint` or `katex`.
+- **The evaluation harness lockfile is refreshed** after five months of drift,
+  clearing 54 open advisories across `aiohttp`, `PyJWT`, `urllib3`,
+  `soupsieve`, `certifi`, and `cryptography`. `mcp` moves to `1.30.0` and
+  `inspect-ai` to `0.3.297`.
+- **`s3fs` is constrained to `2026.6.0`.** `s3fs` and `inspect-ai` pin
+  incompatible `fsspec` ranges, so a targeted upgrade silently retained the
+  stale pin and left `PYSEC-2026-4217` (ReferenceFileSystem SSTI to RCE) open.
+
+### Changed
+
+- **Dependabot now watches `evals/inspect` weekly.** Its Python alerts had been
+  accumulating without pull requests because only npm and `github-actions` were
+  watched.
+- **The `1.0.0` publication playbook records verified state** for each
+  publication surface instead of asserting it.
+
+There are no tool, schema, or runtime protocol changes; the server, the Godot
+bridge add-on, and the agent adapters behave identically to `3.0.1`. Versions
+`1.0.0` through `3.0.1` were published to npm and later unpublished, so npm
+will not accept them again, and `3.0.2` is the first installable version.
+
 ## [3.0.1] - 2026-10-04
 
 ### Fixed
@@ -284,6 +317,8 @@ identity. Full release notes: [`docs/releases/1.0.0.md`](docs/releases/1.0.0.md)
 - Runtime connections are authenticated with a per-session secret; transports
   bind to loopback and retained logs are bounded and redacted.
 
+[3.0.2]: https://github.com/beremaran/godot-agent-loop/compare/v3.0.1...v3.0.2
+[3.0.1]: https://github.com/beremaran/godot-agent-loop/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/beremaran/godot-agent-loop/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/beremaran/godot-agent-loop/compare/v1.1.6...v2.0.0
 [1.1.6]: https://github.com/beremaran/godot-agent-loop/compare/v1.1.5...v1.1.6
