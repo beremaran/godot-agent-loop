@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Inspect AI evaluation harness for the Godot Agent Loop MCP server"
 requires-python = ">=3.12"
 dependencies = [
-  "inspect-ai==0.3.297",
+  "inspect-ai==0.3.298",
   "jsonschema==4.25.1",
   "mcp==1.30.0",
   "openai==2.45.0",
